@@ -97,6 +97,14 @@ app.delete("/api/delete/:id", async (req, res) => {
     }
 });
 
+app.get('/health', (req, res) => {
+    res.status(200).json({
+        success: true,
+        status: 'OK',
+        message: 'ManhwaLog API is running'
+    });
+});
+
 //* Start the server
 app.listen(PORT, () => {
     console.log(`Server running at PORT:${PORT}`);
